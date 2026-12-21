@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spring Constant and Hooke's Law Problem Solver</title><meta name="description" content="Solve spring constant, extension and elastic potential energy problems with worked steps.">
+<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#eff6ff;color:#16233a}main{max-width:820px;margin:auto;padding:28px 18px 48px}.card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 8px 30px #0002}.tag{background:#dbeafe;padding:5px 10px;border-radius:99px}label{display:block;font-weight:650;margin:16px 0 6px}input,select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #93c5fd;border-radius:10px;font-size:1rem}button{margin-top:20px;background:#2563eb;color:#fff;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer}#out{margin-top:20px;background:#eff6ff;border-left:5px solid #2563eb;padding:16px;border-radius:10px;white-space:pre-line}.warn{background:#fff7ed;border:1px solid #fed7aa;padding:14px;border-radius:10px}footer{margin-top:24px;color:#4a5a70}a{color:#1d4ed8}</style></head>
+<body><main><div class="card"><span class="tag">Physics · forces and elasticity</span><h1>Spring Constant and Hooke's Law Problem Solver</h1>
+<p>Within its limit of proportionality, a spring stretches in proportion to the force applied. A stiffer spring has a larger spring constant k.</p>
+<p><strong>Key formulae:</strong> F = k × e &nbsp;|&nbsp; elastic potential energy = ½ × k × e²</p>
+<label for="mode">What do you want to find?</label><select id="mode" onchange="setup()"></select>
+<label id="l0" for="a"></label><input id="a" type="number" step="any">
+<label id="l1" for="b"></label><input id="b" type="number" step="any">
+<label id="l2" for="c"></label><input id="c" type="number" step="any">
+<button onclick="solve()">Solve with steps</button><div id="out" aria-live="polite"></div>
+<h2>Practice</h2><p>A spring with k = 200 N/m stretches by 0.05 m. Find the force and the elastic potential energy stored.</p>
+<details><summary>Reveal worked answer</summary><p>F = 200 × 0.05 = 10 N. Energy = ½ × 200 × 0.05² = 0.25 J.</p></details>
+<p class="warn"><strong>Common mistake:</strong> leaving extension in centimetres. Convert to metres first (divide cm by 100), and use extension — not total length — for e.</p></div>
+<footer>Created by Samir Hail (<a href="https://github.com/samirhail917-collab">@samirhail917-collab</a>). Original code, MIT licensed. No data leaves your browser.</footer></main>
+<script>
+const M=[
+{t:'Force F (N)',l:['Spring constant k (N/m)','Extension e (m)','Not needed — leave as 1'],d:[200,0.05,1],f:'F = k × e',u:'N',calc:(a,b)=>a*b,sub:(a,b)=>a+' × '+b,chk:'Unit check: N/m × m gives N.'},
+{t:'Spring constant k (N/m)',l:['Force F (N)','Extension e (m)','Not needed — leave as 1'],d:[10,0.05,1],f:'k = F ÷ e',u:'N/m',div:1,calc:(a,b)=>a/b,sub:(a,b)=>a+' ÷ '+b,chk:'A larger k means a stiffer spring.'},
+{t:'Extension e (m)',l:['Force F (N)','Spring constant k (N/m)','Not needed — leave as 1'],d:[10,200,1],f:'e = F ÷ k',u:'m',div:1,calc:(a,b)=>a/b,sub:(a,b)=>a+' ÷ '+b,chk:'Multiply by 100 to express the extension in centimetres.'},
+{t:'Elastic potential energy (J)',l:['Spring constant k (N/m)','Extension e (m)','Not needed — leave as 1'],d:[200,0.05,1],f:'E = ½ × k × e²',u:'J',calc:(a,b)=>0.5*a*b*b,sub:(a,b)=>'0.5 × '+a+' × '+b+'²',chk:'Remember to square the extension before multiplying.'}];
+const fmt=x=>Number(x.toFixed(6)).toString();const sel=document.getElementById('mode');
+M.forEach((m,i)=>{let o=document.createElement('option');o.value=i;o.textContent=m.t;sel.appendChild(o)});
+function setup(){let m=M[sel.value];['a','b','c'].forEach((id,i)=>{document.getElementById('l'+i).textContent=m.l[i];document.getElementById(id).value=m.d[i]});solve()}
+function solve(){let m=M[sel.value],v=['a','b','c'].map(id=>parseFloat(document.getElementById(id).value)),o=document.getElementById('out');
+if(v.some(x=>!isFinite(x))){o.textContent='Please enter every number. Blank or invalid values cannot be solved.';return}
+if(m.div&&v[m.div]===0){o.textContent='That would divide by zero. Extension and spring constant must be non-zero for this rearrangement.';return}
+let r=m.calc(v[0],v[1],v[2]);o.textContent='Formula: '+m.f+'\nSubstitute: '+m.sub(fmt(v[0]),fmt(v[1]),fmt(v[2]))+'\nAnswer: '+fmt(r)+' '+m.u+'\n'+m.chk}
+setup();
+</script></body></html>
